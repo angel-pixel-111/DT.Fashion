@@ -1,0 +1,473 @@
+
+/* DT FASHION — THE FIRST COLLECTION */
+
+:root {
+    --black: #171614;
+    --ivory: #f5f1e9;
+    --gold: #b49a70;
+    --muted: #81796f;
+    --wine: #541f2b;
+    --line: #ded6c8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--black);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+h1, h2, h3, .monogram {
+    font-family: "Bodoni MT", Didot, Georgia, serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(60px, 9vw, 130px);
+    line-height: .95;
+    letter-spacing: -4px;
+    margin: 25px 0;
+}
+
+h2 {
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.1;
+    margin: 12px 0 20px;
+}
+
+h3 {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--black);
+    color: var(--ivory);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    gap: 20px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.monogram {
+    font-size: 38px;
+    letter-spacing: -3px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+button, .button {
+    display: inline-block;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 14px 20px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: inherit;
+    transition: background .25s, color .25s;
+}
+
+button:hover, .button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible {
+    outline: 2px solid #927047;
+    outline-offset: 4px;
+}
+
+.primary {
+    background: var(--black);
+    color: var(--ivory);
+}
+
+.hero {
+    min-height: 85vh;
+    padding: 7vw 8%;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    background: var(--black);
+    color: var(--ivory);
+    overflow: hidden;
+}
+
+.hero h1 i {
+    color: var(--gold);
+    font-weight: 400;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.hero .eyebrow {
+    color: var(--gold);
+}
+
+.signature {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.hero-art {
+    text-align: center;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero-art svg {
+    max-width: 420px;
+    width: 100%;
+}
+
+.hero-art span {
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+main > section:not(.hero) {
+    padding: 90px 8%;
+    border-bottom: 1px solid var(--line);
+}
+
+.studio, .two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.panel {
+    background: #fffdf8;
+    padding: 30px;
+    border: 1px solid var(--line);
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    font-size: 14px;
+    color: var(--black);
+    background: #faf7f0;
+    border: 1px solid var(--line);
+    border-radius: 0;
+}
+
+input[type="color"] {
+    height: 46px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    accent-color: var(--gold);
+}
+
+.preview {
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(
+        ellipse, #fffdf7, #ded6c8
+    );
+    border: 1px solid var(--line);
+    padding: 20px;
+}
+
+#garmentPreview svg {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+.ai-result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.palette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.swatch {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #b5aa9a;
+}
+
+.runway-stage {
+    position: relative;
+    height: 560px;
+    background: radial-gradient(
+        ellipse at 50% 10%, #554738, #111
+    );
+    overflow: hidden;
+    perspective: 800px;
+    color: var(--gold);
+}
+
+#runwayCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.runway-logo {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: Georgia, serif;
+    font-size: 75px;
+    letter-spacing: -8px;
+    opacity: .75;
+}
+
+.catwalk {
+    position: absolute;
+    inset: 38% 9% 0;
+    background: linear-gradient(
+        #594c3b, #d9c5a6
+    );
+    clip-path: polygon(
+        40% 0, 60% 0, 100% 100%, 0 100%
+    );
+    opacity: .7;
+}
+
+#runwayModel {
+    position: absolute;
+    width: 220px;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+}
+
+#runwayModel svg {
+    display: block;
+    width: 100%;
+}
+
+#runwayModel.walking {
+    animation: catwalk 9s ease-in-out infinite;
+}
+
+#runwayModel.paused {
+    animation-play-state: paused;
+}
+
+@keyframes catwalk {
+    0% {
+        transform: translateX(-50%) translateY(-110px) scale(.3);
+        opacity: .6;
+    }
+    45%, 60% {
+        transform: translateX(-50%) translateY(0) scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(-110px) scale(.3);
+        opacity: .6;
+    }
+}
+
+.runway-label {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #f5f1e9;
+}
+
+.action-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.fabric-display {
+    min-height: 320px;
+    background: #b49a70;
+    overflow: hidden;
+}
+
+#fabricCanvas {
+    display: block;
+    width: 100%;
+    height: 320px;
+}
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.article-number {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 44px;
+}
+
+.collection-card {
+    border: 1px solid var(--line);
+    padding: 20px;
+    background: #fffdf8;
+}
+
+.collection-card svg {
+    width: 100%;
+    max-height: 300px;
+}
+
+.collection-card h3 {
+    overflow-wrap: anywhere;
+}
+
+footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--black);
+    color: var(--ivory);
+}
+
+footer .monogram {
+    font-size: 75px;
+}
+
+footer small {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+@media (max-width: 900px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero, .studio, .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-art svg {
+        max-width: 270px;
+    }
+
+    main > section:not(.hero) {
+        padding: 60px 5%;
+    }
+
+    .preview {
+        min-height: 400px;
+    }
+
+    .runway-stage {
+        height: 430px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-art, #runwayModel.walking {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}

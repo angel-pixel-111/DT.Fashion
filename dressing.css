@@ -1,0 +1,382 @@
+
+/* =========================================
+   DT 2.0 — VIRTUAL COUTURE
+   By Rubi Fernanda
+========================================= */
+
+.dt-dressing {
+    background: #f5f1e9;
+    color: #171614;
+}
+
+.dt-dressing-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+    margin-top: 35px;
+    align-items: start;
+}
+
+/* 01. VESTIDOR VIRTUAL */
+
+.dt-fitting-stage {
+    position: sticky;
+    top: 120px;
+    height: 740px;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #f7e8d3,
+            transparent 60%
+        ),
+        linear-gradient(
+            90deg,
+            #76634d,
+            #c8b59c 25%,
+            #e5d5c0 50%,
+            #c8b59c 75%,
+            #76634d
+        );
+
+    border: 1px solid #b49a70;
+    transition: background .5s;
+}
+
+.dt-stage-brand {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: Georgia, serif;
+    font-size: 58px;
+    letter-spacing: -6px;
+    color: #8b704c;
+    z-index: 3;
+}
+
+.dt-stage-subtitle {
+    position: absolute;
+    top: 102px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #6c5943;
+    z-index: 3;
+}
+
+/* 02. ESPEJO */
+
+.dt-mirror {
+    position: absolute;
+    inset: 135px 17% 90px;
+
+    border: 4px double #b49a70;
+    border-radius: 180px 180px 0 0;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,.26),
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.38)
+        );
+
+    box-shadow:
+        0 0 35px rgba(255,240,205,.25),
+        inset 0 0 30px rgba(255,255,255,.3);
+}
+
+/* 03. SUELO */
+
+.dt-stage-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 125px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 95px,
+            rgba(85,65,45,.15) 96px
+        ),
+        linear-gradient(#c4b09a, #e4d8c8);
+
+    border-top: 1px solid #ae9579;
+}
+
+/* 04. MODELO */
+
+#dtVirtualModel {
+    position: absolute;
+    z-index: 4;
+    bottom: 65px;
+    left: 50%;
+    width: min(100%, 370px);
+
+    transform: translateX(-50%);
+    transform-origin: center 40%;
+
+    transition: transform .3s ease;
+}
+
+#dtVirtualModel svg {
+    width: 100%;
+    height: auto;
+    display: block;
+
+    filter: drop-shadow(
+        7px 8px 7px rgba(45,30,20,.12)
+    );
+
+    animation: dtModelAppear .35s ease;
+}
+
+@keyframes dtModelAppear {
+    from {
+        opacity: .85;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.dt-model-label {
+    position: absolute;
+    bottom: 49px;
+    left: 0;
+    width: 100%;
+
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    color: #55412e;
+    z-index: 5;
+}
+
+/* 05. CÁMARA */
+
+.dt-camera-controls {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    z-index: 8;
+}
+
+.dt-camera-controls button {
+    background: rgba(245,241,233,.85);
+    color: #302820;
+    padding: 8px 13px;
+    font-size: 10px;
+}
+
+.dt-camera-controls button:hover {
+    background: #b49a70;
+}
+
+/* 06. ARMARIO */
+
+.dt-wardrobe {
+    background: #fffdf8;
+    border: 1px solid #ded6c8;
+    padding: 24px;
+}
+
+.dt-wardrobe h3 {
+    font-size: 36px;
+    margin-top: 6px;
+    margin-bottom: 24px;
+}
+
+.dt-wardrobe details {
+    border-top: 1px solid #ded6c8;
+    padding: 18px 0;
+}
+
+.dt-wardrobe summary {
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    color: #66543f;
+}
+
+.dt-field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.dt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.dt-field span {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    color: #6e6254;
+}
+
+.dt-field select {
+    width: 100%;
+    font-size: 12px;
+    padding: 12px 8px;
+}
+
+.dt-color-field input {
+    width: 100%;
+    min-height: 42px;
+}
+
+/* 07. BOTONES DE ESTILO */
+
+.dt-look-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dt-look-buttons button {
+    font-size: 10px;
+    padding: 13px 8px;
+}
+
+#dtLookStatus {
+    color: #81796f;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* 08. ILUMINACIÓN */
+
+.dt-fitting-stage[data-lighting="Natural"] {
+    background:
+        radial-gradient(
+            ellipse at 40% 15%,
+            #fff,
+            transparent 65%
+        ),
+        linear-gradient(
+            90deg,
+            #a8a7a1,
+            #e8e7e1,
+            #bebdb6
+        );
+}
+
+.dt-fitting-stage[data-lighting="Pasarela"] {
+    background:
+        radial-gradient(
+            ellipse at 50% 5%,
+            #bba27d,
+            transparent 48%
+        ),
+        linear-gradient(
+            90deg,
+            #0c0c0c,
+            #393129,
+            #0c0c0c
+        );
+}
+
+.dt-fitting-stage[data-lighting="Pasarela"]
+.dt-stage-brand,
+.dt-fitting-stage[data-lighting="Pasarela"]
+.dt-stage-subtitle,
+.dt-fitting-stage[data-lighting="Pasarela"]
+.dt-model-label {
+    color: #d4b886;
+}
+
+.dt-fitting-stage[data-lighting="Pasarela"]
+#dtVirtualModel svg {
+    filter:
+        contrast(1.1)
+        drop-shadow(0 0 20px rgba(235,195,145,.15));
+}
+
+.dt-fitting-stage[data-lighting="Pasarela"]
+.dt-stage-floor {
+    background: linear-gradient(#40372e, #171614);
+}
+
+/* 09. CELULARES Y TABLETAS */
+
+@media (max-width: 1000px) {
+
+    .dt-dressing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dt-fitting-stage {
+        position: relative;
+        top: 0;
+        height: 700px;
+    }
+
+    #dtVirtualModel {
+        width: min(90%, 345px);
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .dt-fitting-stage {
+        height: 590px;
+    }
+
+    #dtVirtualModel {
+        width: min(93%, 285px);
+    }
+
+    .dt-stage-brand {
+        font-size: 45px;
+    }
+
+    .dt-stage-subtitle {
+        top: 85px;
+        letter-spacing: 2px;
+    }
+
+    .dt-mirror {
+        inset: 115px 10% 80px;
+    }
+
+    .dt-wardrobe {
+        padding: 16px;
+    }
+
+    .dt-field-grid {
+        gap: 8px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dtVirtualModel,
+    #dtVirtualModel svg,
+    .dt-fitting-stage {
+        transition: none;
+        animation: none;
+    }
+
+}

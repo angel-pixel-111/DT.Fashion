@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171614">
+    <title>DT — Diseñando con Tiki</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/dressing.css">
+</head>
+<body>
+
+<header class="header">
+    <a class="brand" href="#home">
+        <span class="monogram">DT</span>
+        <span>DISEÑANDO CON TIKI</span>
+    </a>
+    <nav>
+        <a href="#atelier">Atelier</a>
+        <a href="#advisor">Tiki AI</a>
+        <a href="#runway">Runway</a>
+        <a href="#materials">Telas</a>
+        <a href="#collection">Colección</a>
+    </nav>
+    <button id="musicToggle" aria-pressed="false">♫ Música</button>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">THE FIRST COLLECTION — 01</p>
+            <h1>Diseñando<br><i>con Tiki.</i></h1>
+            <p class="signature">By Rubi Fernanda</p>
+            <p>La elegancia comienza con la imaginación.</p>
+            <a class="primary button" href="#atelier">Comenzar a diseñar</a>
+        </div>
+        <div class="hero-art">
+            <svg viewBox="0 0 360 500" aria-label="Ilustración de vestido de alta costura">
+                <circle cx="180" cy="240" r="150" fill="none" stroke="#b49a70" opacity=".4"/>
+                <path d="M160 65 Q180 105 200 65 L224 83
+                Q201 140 200 190 Q242 254 305 436
+                Q180 476 55 436 Q118 254 160 190
+                Q159 140 136 83 Z" fill="#a48c69"/>
+                <path d="M160 190 Q115 315 110 442 M180 190 L180 455
+                M200 190 Q245 315 250 442" fill="none"
+                stroke="#f5e9d5" opacity=".55"/>
+                <path d="M160 190 Q180 200 200 190"
+                fill="none" stroke="#f7e6bc" stroke-width="5"/>
+            </svg>
+            <span>DT / COUTURE NO. 01</span>
+        </div>
+    </section>
+
+    <section id="atelier">
+        <p class="eyebrow">01 / THE DESIGN STUDIO</p>
+        <h2>DT Atelier</h2>
+        <p>Crea una prenda que lleve tu propia firma.</p>
+
+        <div class="studio">
+            <div class="preview">
+                <div id="garmentPreview"></div>
+                <span class="eyebrow" id="designCaption"></span>
+            </div>
+
+            <div class="panel controls">
+                <label for="garment">Tipo de prenda</label>
+                <select id="garment">
+                    <option>Vestido</option>
+                    <option>Falda</option>
+                    <option>Blusa</option>
+                    <option>Pantalón</option>
+                    <option>Saco</option>
+                </select>
+
+                <label for="garmentColor">Color</label>
+                <input type="color" id="garmentColor" value="#541f2b">
+
+                <label for="fabric">Tela</label>
+                <select id="fabric">
+                    <option>Seda</option>
+                    <option>Satén</option>
+                    <option>Lino</option>
+                    <option>Terciopelo</option>
+                    <option>Algodón</option>
+                    <option>Cachemira</option>
+                </select>
+
+                <label for="length">Longitud</label>
+                <select id="length">
+                    <option>Corto</option>
+                    <option selected>Midi</option>
+                    <option>Largo</option>
+                </select>
+
+                <label for="cut">Corte</label>
+                <select id="cut">
+                    <option>Clásico</option>
+                    <option>Ajustado</option>
+                    <option>Amplio</option>
+                </select>
+
+                <label for="pattern">Estampado</label>
+                <select id="pattern">
+                    <option>Liso</option>
+                    <option>Rayas</option>
+                    <option>Cuadros</option>
+                </select>
+
+                <label for="designName">Nombre de tu diseño</label>
+                <input id="designName" maxlength="60"
+                       placeholder="Mi primera colección">
+
+                <button class="primary" id="saveDesign">Guardar diseño</button>
+                <button id="exportDesign">Exportar boceto SVG</button>
+                <button id="showRunway">Llevar a la pasarela</button>
+                <p id="atelierStatus" role="status"></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="advisor">
+        <p class="eyebrow">02 / PERSONAL STYLING</p>
+        <h2>TIKI AI</h2>
+        <p>Tu asesora personal de moda.</p>
+
+        <div class="two-columns">
+            <form id="advisorForm" class="panel controls">
+                <label for="personName">Tu nombre</label>
+                <input id="personName" required maxlength="60"
+                       placeholder="Escribe tu nombre">
+
+                <label for="occasion">Ocasión</label>
+                <select id="occasion">
+                    <option>Ejecutiva</option>
+                    <option>Gala</option>
+                    <option>Casual</option>
+                    <option>Pasarela</option>
+                    <option>Cena elegante</option>
+                </select>
+
+                <label for="preference">Estilo favorito</label>
+                <select id="preference">
+                    <option>Sorpréndeme</option>
+                    <option>Old Money</option>
+                    <option>Minimalista</option>
+                    <option>Romántico</option>
+                    <option>Clásico</option>
+                    <option>Moderno</option>
+                </select>
+
+                <button class="primary" type="submit">
+                    Descubrir mi estilo
+                </button>
+            </form>
+
+            <div class="panel ai-result" id="aiResult" aria-live="polite">
+                <span class="eyebrow">TIKI / PERSONAL ADVISOR</span>
+                <h3>Tu próxima inspiración</h3>
+                <p>Completa tus preferencias para descubrir un conjunto.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="runway">
+        <p class="eyebrow">03 / FASHION SHOW</p>
+        <h2>DT Runway</h2>
+
+        <div class="runway-stage" id="runwayStage">
+            <canvas id="runwayCanvas" aria-hidden="true"></canvas>
+            <span class="runway-logo">DT</span>
+            <div class="catwalk"></div>
+            <div id="runwayModel"></div>
+            <span class="runway-label">THE FIRST COLLECTION</span>
+        </div>
+
+        <div class="action-row">
+            <button class="primary" id="startRunway">Iniciar desfile</button>
+            <button id="stopRunway">Pausar</button>
+        </div>
+    </section>
+
+    <section id="materials">
+        <p class="eyebrow">04 / TEXTILE LIBRARY</p>
+        <h2>Materiales & texturas</h2>
+        <p>Descubre cómo cambia la apariencia de las telas bajo la luz.</p>
+
+        <div class="two-columns">
+            <div class="fabric-display">
+                <canvas id="fabricCanvas"></canvas>
+            </div>
+            <div class="panel">
+                <label for="materialSelect">Material</label>
+                <select id="materialSelect">
+                    <option>Seda</option>
+                    <option>Satén</option>
+                    <option>Lino</option>
+                    <option>Terciopelo</option>
+                    <option>Algodón</option>
+                    <option>Cachemira</option>
+                </select>
+                <h3 id="materialTitle">Seda</h3>
+                <p id="materialDescription"></p>
+                <label for="lightIntensity">Intensidad de iluminación</label>
+                <input type="range" id="lightIntensity"
+                       min="0.2" max="2" step="0.1" value="1">
+            </div>
+        </div>
+    </section>
+
+    <section id="magazine">
+        <p class="eyebrow">05 / THE FASHION JOURNAL</p>
+        <h2>DT Magazine</h2>
+        <div class="editorial-grid">
+            <article class="panel">
+                <span class="article-number">01</span>
+                <h3>Quiet Luxury</h3>
+                <p>Prioriza los materiales, los cortes limpios y los tonos neutros sobre los logotipos llamativos.</p>
+            </article>
+            <article class="panel">
+                <span class="article-number">02</span>
+                <h3>Executive Elegance</h3>
+                <p>Combina sacos estructurados, pantalones rectos y accesorios discretos.</p>
+            </article>
+            <article class="panel">
+                <span class="article-number">03</span>
+                <h3>El arte del color</h3>
+                <p>Combina marfil, negro, borgoña y beige para construir conjuntos equilibrados.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="collection">
+        <p class="eyebrow">06 / YOUR PRIVATE COLLECTION</p>
+        <h2>Mi colección</h2>
+        <p>Tus creaciones, reunidas en un solo lugar.</p>
+        <div id="collectionGrid" class="editorial-grid"></div>
+        <p id="collectionStatus" role="status"></p>
+    </section>
+</main>
+
+<footer>
+    <span class="monogram">DT</span>
+    <h3>Diseñando con Tiki</h3>
+    <p>Creado por Rubi Fernanda</p>
+    <p>Elegance begins with imagination.</p>
+    <small>DT Fashion Studio — 2026</small>
+</footer>
+
+<script type="module" src="/main.js"></script>
+<script type="module" src="/dressing.js"></script>
+</body>
+</html>
